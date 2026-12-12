@@ -1,0 +1,28 @@
+@extends('layouts.mainLayout')
+
+@section('title', 'Signup')
+
+@section('content')
+    <h1>Signup</h1>
+
+    <form action="{{ route('user_adduser') }}" method="post">
+        @csrf
+        <div class="form-row">
+            <label for="login">Login</label>
+            <input type="text" id="login" name="login" required autofocus>
+        </div>
+        <div class="form-row">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+        <div class="form-row">
+            <label for="confirm">Confirm password</label>
+            <input type="password" id="confirm" name="confirm" required>
+        </div>
+        <input type="submit" value="Signup">
+    </form>
+
+    <p>
+        If you already have an account, <a href="{{ route('view_signin') }}">signin</a>.
+    </p>
+@endsection
